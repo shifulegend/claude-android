@@ -22,6 +22,10 @@ PACKAGES = [  # url, sha1, unpack directory
 ]
 ADB, PID, LOG = D / 'sdk/platform-tools/adb', D / 'emu.pid', D / 'emu.log'
 SERIAL = 'emulator-5554'
+ARGS = {'tap': (2,), 'swipe': (4, 5), 'tap-text': (1,), 'type': (1,), 'key': (1,)}
+KEYS = ('home back enter del forward_del tab space menu power search escape app_switch wakeup sleep '
+        'volume_up volume_down dpad_up dpad_down dpad_left dpad_right dpad_center page_up page_down '
+        'move_home move_end').split()  # input(1) silently ignores unknown names
 
 def adb(*args, timeout=300, binary=False):
     r = subprocess.run([str(ADB), '-s', SERIAL, *args], capture_output=True, timeout=timeout)
@@ -134,6 +138,12 @@ def nodes():
 def main(cmd, *a):
     if cmd not in ('install', 'status', 'stop') and not ADB.exists():
         sys.exit('not installed yet: run droid.py install first')
+    if cmd in ARGS and len(a) not in ARGS[cmd]: sys.exit(__doc__)
+    if cmd in ('tap', 'swipe') and not all(v.isdigit() for v in a): sys.exit(__doc__)
+    if cmd == 'key' and a[0].lower() not in KEYS:
+        sys.exit('unknown key; use one of: ' + ' '.join(KEYS))
+    if cmd in (*ARGS, 'ui', 'screenshot', 'adb') and not running():
+        sys.exit('emulator is not running: run droid.py start')
     if cmd == 'install': install()
     elif cmd == 'start': start()
     elif cmd == 'status': print('running' if running() else 'stopped')
