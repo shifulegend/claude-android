@@ -51,6 +51,8 @@ Commands and first-time steps: [SKILL.md](.claude/skills/summon-android/SKILL.md
 
 Beta. Without hardware virtualization: boot about 8 minutes, a screen read about 25 seconds. 32-bit x86 apps only. The hardware-virtualization path is untested.
 
+Internet: HTTPS through the container's proxy, set up automatically on `start`.
+
 ## Licence
 
 This repository is [MIT](LICENSE). The Android SDK and system image are downloaded from Google at install time under the Android SDK license (developer.android.com/studio/terms). They are not part of this repository.

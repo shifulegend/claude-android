@@ -15,6 +15,24 @@
 
 ---
 
+### [2026-12-23 UTC] — `ui` crashed with an XML parse error
+- **Summary**: `ui` crashed with an XML parse error.
+- **Root Cause**: `uiautomator dump` can fail while still exiting 0.
+- **Affected Files/Modules**: `.claude/skills/summon-android/`
+- **Detection Method**: Live test in a cloud container.
+- **Correction**: Retry, then tell the agent to use a screenshot.
+- **Prevention Rule**: Check the output file, not the exit code.
+
+
+### [2026-12-23 UTC] — HTTPS reset with the emulator's -http-proxy option
+- **Summary**: HTTPS reset with the emulator's -http-proxy option.
+- **Root Cause**: The option did not carry HTTPS through this proxy.
+- **Affected Files/Modules**: `.claude/skills/summon-android/`
+- **Detection Method**: Live test in a cloud container.
+- **Correction**: Set Android's system proxy and overlay the proxy certificate on each boot.
+- **Prevention Rule**: Test HTTPS from inside the guest, not only from the host.
+
+
 ### [2026-10-30 IST] — CI workflow rejected before any job ran
 - **Summary**: Every push to the template and to repos created from it failed CI with "workflow file issue".
 - **Root Cause**: Stub steps `run: echo "TODO: npm ..."` are unquoted YAML scalars containing `: `, which YAML rejects.

@@ -14,6 +14,14 @@
 
 ---
 
+### [2026-12-23 UTC] — Internet access and `do` instruction
+- **What Changed**: Added `/summon-android do "<task>"`. Internet: HTTPS through the container's proxy, set up automatically on `start`.
+- **Why**: Owner asked for plain-language tasks and internet in the emulated system.
+- **Affected Areas**: .claude/skills/summon-android, README
+- **Related Commit**: see `git log`
+- **Risks / Follow-ups**: Only HTTPS works behind a proxy. Beta. Without hardware virtualization: boot about 8 minutes, a screen read about 25 seconds. 32-bit x86 apps only. The hardware-virtualization path is untested.
+
+
 ### [2026-12-23 UTC] — Add the summon-android skill
 - **What Changed**: Added `.claude/skills/summon-android/`, a project README and project overview.
 - **Why**: Owner asked for a skill that runs Android 11 (AOSP Automated Test Device) in a cloud container.
