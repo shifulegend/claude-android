@@ -44,6 +44,11 @@ python3 $D stop
 `ui` to see, `tap` / `type` / `key` to act, then `ui` again to confirm.
 Prefer `ui` over screenshots: it is text and needs no drawing.
 
+## Internet
+The emulator has internet. Where `HTTPS_PROXY` is set, `start` sets it as Android's system proxy
+and trusts the proxy's certificate until the next boot. Apps that ignore the system proxy do not
+use it, and only HTTPS works through it.
+
 ## Limits
 - `ui` can fail on a changing or custom-drawn view. Use `screenshot` and `tap X Y` there.
 - The image has no launcher, Settings or browser. Install the app under test.

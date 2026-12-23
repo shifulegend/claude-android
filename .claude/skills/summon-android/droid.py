@@ -10,6 +10,7 @@ droid.py adb ARGS...         anything else, e.g. adb install app.apk
 """
 import hashlib, os, re, shlex, subprocess, sys, time, xml.etree.ElementTree as ET, zipfile
 from pathlib import Path
+from urllib.parse import urlparse
 
 D = Path(os.environ.get('DROID_DIR', Path.home() / '.cache/droid')).resolve()
 REPO = 'https://dl.google.com/android/repository/'
@@ -27,6 +28,39 @@ def adb(*args, timeout=300, binary=False):
     if r.returncode:
         sys.exit(r.stderr.decode(errors='replace') or r.stdout.decode(errors='replace'))
     return r.stdout if binary else r.stdout.decode(errors='replace')
+
+def proxy():
+    """(host, port) from HTTPS_PROXY, or None on a machine without one."""
+    u = urlparse(os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy') or '')
+    return (u.hostname, u.port) if u.hostname and u.port else None
+
+def proxy_cas():
+    """PEM certificates of a TLS-inspecting proxy, if this container has one."""
+    f = Path(os.environ.get('PROXY_CA', '/root/.ccr/agent-proxy-ca.crt'))
+    text = f.read_text() if proxy() and f.is_file() else ''
+    return re.findall(r'-----BEGIN CERTIFICATE-----.*?-----END CERTIFICATE-----', text, re.S)
+
+def trust_proxy_ca():
+    """Android trusts only system certificates, so overlay them in memory (redone each boot)."""
+    cas = proxy_cas()
+    if not cas: return
+    adb('root'); adb('wait-for-device')
+    store = '/system/etc/security/cacerts'
+    adb('shell', f'mountpoint -q {store} || (rm -rf /data/local/tmp/ca && cp -r {store} /data/local/tmp/ca '
+                 f'&& mount -t tmpfs tmpfs {store} && cp /data/local/tmp/ca/* {store}/)')
+    for i, pem in enumerate(cas):
+        f = D / f'proxy-ca-{i}.pem'; f.write_text(pem + '\n')
+        h = subprocess.run(['openssl', 'x509', '-subject_hash_old', '-noout', '-in', str(f)],
+                           capture_output=True, text=True, check=True).stdout.strip()
+        adb('push', str(f), f'{store}/{h}.{i}')
+    adb('shell', f'chmod 644 {store}/* && chcon u:object_r:system_file:s0 {store} {store}/*')
+
+def set_proxy():
+    """Android's system proxy. 10.0.2.2 is the container as seen from the emulator."""
+    if not proxy(): return adb('shell', 'settings', 'put', 'global', 'http_proxy', ':0')
+    host, port = proxy()
+    if host in ('127.0.0.1', 'localhost'): host = '10.0.2.2'
+    adb('shell', 'settings', 'put', 'global', 'http_proxy', f'{host}:{port}')
 
 def running():
     try:
@@ -76,7 +110,8 @@ def start():
         if not running(): sys.exit(f'emulator exited, see {LOG}')
         r = subprocess.run([str(ADB), '-s', SERIAL, 'shell', 'getprop', 'sys.boot_completed'],
                            capture_output=True, text=True, timeout=60)
-        if r.stdout.strip() == '1': return print('booted')
+        if r.stdout.strip() == '1':
+            trust_proxy_ca(); set_proxy(); return print('booted')
         time.sleep(10)
     sys.exit('not booted yet; run start again to keep waiting')
 
