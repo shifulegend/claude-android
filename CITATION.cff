@@ -3,10 +3,10 @@
 # Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-citation-files
 
 cff-version: 1.2.0
-message: "If you use this template, please cite it as below."
+message: "If you use this software, please cite it as below."
 type: software
-title: "golden-template"
-abstract: "Cross-tool AI development golden template for GitHub Copilot, Claude Code, and Google Antigravity."
+title: "claude-android"
+abstract: "A Claude Code skill that boots a lightweight Android emulator in a Linux cloud container and lets an agent read the screen, tap, type and install apps."
 authors:
   - family-names: ""
     given-names: "shifulegend"
@@ -14,6 +14,6 @@ authors:
     website: "https://github.com/shifulegend"
 version: "1.0.0"
 date-released: "2026-06-27"
-url: "https://github.com/shifulegend/golden-template"
-repository-code: "https://github.com/shifulegend/golden-template"
+url: "https://github.com/shifulegend/claude-android"
+repository-code: "https://github.com/shifulegend/claude-android"
 license: MIT
