@@ -17,6 +17,12 @@ Cloud sessions have no phone and often no hardware virtualization. This skill us
 
 Ask Claude, for example: "Install this APK on an emulator and tap through the sign-up screen."
 
+Or give it a task directly:
+
+```text
+/summon-android do "install app.apk, open it and tap Sign in"
+```
+
 Or run it yourself:
 
 ```bash
