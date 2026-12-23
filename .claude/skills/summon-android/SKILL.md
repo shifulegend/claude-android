@@ -25,7 +25,7 @@ sends messages or deletes the user's data.
 
 ## Check first
 - Linux x86_64, about 8 GB free disk and 5 GB free RAM, access to `dl.google.com`.
-- Without `/dev/kvm` the CPU is emulated: boot took about 8 minutes, a screen read about 25 seconds.
+- The CPU is emulated: boot takes about 8 minutes, a screen read about 25 seconds.
 - Using the SDK means accepting Google's Android SDK license
   (developer.android.com/studio/terms). Tell the user before installing.
 
@@ -55,4 +55,4 @@ use it, and only HTTPS works through it.
 - 32-bit x86 only: apps that ship just arm64 or x86_64 native code will not install.
 - Screen drawing is off at boot. Run `screenshot` once, then (re)open the app, then take it again.
 - Do not run alongside the Windows VM: together they exceeded 16 GB.
-- The KVM branch is untested. The container is temporary.
+- The container is temporary.

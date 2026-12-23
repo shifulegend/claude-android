@@ -98,9 +98,8 @@ def install():
 def start():
     if not running():
         env = dict(os.environ, ANDROID_SDK_ROOT=str(D / 'sdk'), ANDROID_AVD_HOME=str(D / 'avd'))
-        accel = 'on' if os.access('/dev/kvm', os.W_OK) else 'off'
-        if accel == 'off': env['ANDROID_I_WANT_MY_TCG'] = 'yes'
-        p = subprocess.Popen([str(D / 'sdk/emulator/emulator'), '-avd', 'droid', '-accel', accel,
+        env['ANDROID_I_WANT_MY_TCG'] = 'yes'  # lets the emulator run on an emulated CPU
+        p = subprocess.Popen([str(D / 'sdk/emulator/emulator'), '-avd', 'droid', '-accel', 'off',
             '-no-window', '-no-audio', '-no-boot-anim', '-gpu', 'swiftshader_indirect',
             '-no-snapshot', '-port', '5554'], env=env, stdout=LOG.open('w'),
             stderr=subprocess.STDOUT, start_new_session=True)
