@@ -11,7 +11,7 @@ flowchart LR
 
 ## Why
 
-Cloud sessions have no phone and often no hardware virtualization. This skill uses the smallest official test image and exposes the screen as text, so an agent can drive it cheaply.
+Cloud sessions have no phone and no hardware virtualization. This skill uses the smallest official test image and exposes the screen as text, so an agent can drive it cheaply.
 
 ## Use it
 
@@ -29,6 +29,38 @@ Or run it yourself:
 python3 .claude/skills/summon-android/droid.py install
 python3 .claude/skills/summon-android/droid.py start
 python3 .claude/skills/summon-android/droid.py ui
+```
+
+## Things to try
+
+**Smoke-test a build before anyone installs it.**
+
+```text
+/summon-android do "install app-debug.apk, open it, go through onboarding and report any crash with its stack trace"
+```
+
+**Turn a vague bug report into reproduction steps.**
+
+```text
+/summon-android do "follow this bug report, reproduce the crash and save the logcat lines around it"
+```
+
+**Catch layouts that break for real users.**
+
+```text
+/summon-android do "open each screen with dark mode on and font size at 130%, screenshot them and point out clipped text"
+```
+
+**Pull the network out mid-action.**
+
+```text
+/summon-android do "start a sync, turn off Wi-Fi and mobile data, and tell me what the app shows"
+```
+
+**Check your deep links land where they should.**
+
+```text
+/summon-android do "open myapp://invite/123 and confirm the invite screen appears"
 ```
 
 ## Install
@@ -49,7 +81,7 @@ Commands and first-time steps: [SKILL.md](.claude/skills/summon-android/SKILL.md
 
 ## Status
 
-Beta. Without hardware virtualization: boot about 8 minutes, a screen read about 25 seconds. 32-bit x86 apps only. The hardware-virtualization path is untested.
+Boot about 8 minutes, a screen read about 25 seconds. 32-bit x86 apps only.
 
 Internet: HTTPS through the container's proxy, set up automatically on `start`.
 
