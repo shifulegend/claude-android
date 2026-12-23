@@ -14,6 +14,14 @@
 
 ---
 
+### [2026-12-23 UTC] — Live run: radios off and screenshot
+- **What Changed**: Logged the black-screenshot issue. No code change.
+- **Why**: Found while running `/summon-android do`.
+- **Affected Areas**: docs/ai
+- **Related Commit**: this commit
+- **Risks / Follow-ups**: Have `start` restart the home app after enabling drawing.
+
+
 ### [2026-12-23 UTC] — Internet access and `do` instruction
 - **What Changed**: Added `/summon-android do "<task>"`. Internet: HTTPS through the container's proxy, set up automatically on `start`.
 - **Why**: Owner asked for plain-language tasks and internet in the emulated system.

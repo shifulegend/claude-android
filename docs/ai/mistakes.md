@@ -15,6 +15,15 @@
 
 ---
 
+### [2026-12-23 UTC] — `screenshot` was black on the home screen
+- **Summary**: `screenshot` returned an all-black image although the display was on.
+- **Root Cause**: Likely: the home window was drawn before `start` enabled `debug.hwui.drawing_enabled`.
+- **Affected Files/Modules**: `.claude/skills/summon-android/droid.py`
+- **Detection Method**: Live run of `/summon-android do`.
+- **Correction**: Force-stopped `com.android.fakesystemapp` and pressed Home; the next screenshot drew. `droid.py` is not changed yet.
+- **Prevention Rule**: After boot, restart or reopen a window before trusting its screenshot.
+
+
 ### [2026-12-23 UTC] — `ui` crashed with an XML parse error
 - **Summary**: `ui` crashed with an XML parse error.
 - **Root Cause**: `uiautomator dump` can fail while still exiting 0.
