@@ -14,6 +14,13 @@
 
 ---
 
+### [2026-12-23 UTC] — Live run on the plain AOSP image
+- **What Changed**: No code change. Ran the driver against AOSP Android 10 x86 (has Settings) through a temporary wrapper; installed OpenCalc from F-Droid.
+- **Why**: The test image has no Settings or calculator.
+- **Affected Areas**: docs/ai
+- **Related Commit**: this commit
+- **Risks / Follow-ups**: Consider a config option in `droid.py` to pick the image. A "System UI isn't responding" popup appeared once after boot.
+
 ### [2026-12-23 UTC] — Live run: radios off and screenshot
 - **What Changed**: Logged the black-screenshot issue. No code change.
 - **Why**: Found while running `/summon-android do`.
