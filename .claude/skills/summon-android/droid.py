@@ -81,8 +81,14 @@ def start():
     sys.exit('not booted yet; run start again to keep waiting')
 
 def nodes():
-    adb('shell', 'rm -f /sdcard/ui.xml; uiautomator dump /sdcard/ui.xml')
-    for n in ET.fromstring(adb('exec-out', 'cat', '/sdcard/ui.xml', binary=True)).iter('node'):
+    for _ in range(5):  # the dump fails, with exit 0, while the screen is still changing
+        adb('shell', 'rm -f /sdcard/ui.xml; uiautomator dump /sdcard/ui.xml')
+        xml = adb('exec-out', 'cat', '/sdcard/ui.xml 2>/dev/null', binary=True)
+        if xml.startswith(b'<?xml'): break
+        time.sleep(5)
+    else:
+        sys.exit('could not read the screen after 5 tries; take a screenshot instead')
+    for n in ET.fromstring(xml).iter('node'):
         label = n.get('text') or n.get('content-desc') or n.get('resource-id', '').split('/')[-1]
         x1, y1, x2, y2 = map(int, re.findall(r'\d+', n.get('bounds')))
         if label or n.get('clickable') == 'true':
