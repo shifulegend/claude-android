@@ -3,6 +3,7 @@
 A Claude Code skill that boots a lightweight Android emulator in a Linux cloud container and lets an agent read the screen, tap, type and install apps.
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Sponsor](https://img.shields.io/github/sponsors/shifulegend?label=Sponsor&logo=github&color=ea4aaa)](https://github.com/sponsors/shifulegend)
 
 ```mermaid
 flowchart LR
@@ -84,6 +85,13 @@ Commands and first-time steps: [SKILL.md](.claude/skills/summon-android/SKILL.md
 Boot about 8 minutes, a screen read about 25 seconds. 32-bit x86 apps only.
 
 Internet: HTTPS through the container's proxy, set up automatically on `start`.
+
+## Support Claude Android
+
+Claude Android is free and MIT-licensed. Sponsorships fund testing on more Android versions and devices, and ongoing maintenance.
+
+- **Individuals:** [Sponsor on GitHub](https://github.com/sponsors/shifulegend) (monthly or one-time)
+- **Companies:** logo placement and maintenance sponsorship tiers are available on [GitHub Sponsors](https://github.com/sponsors/shifulegend).
 
 ## Licence
 
