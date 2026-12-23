@@ -110,18 +110,21 @@ def start():
         r = subprocess.run([str(ADB), '-s', SERIAL, 'shell', 'getprop', 'sys.boot_completed'],
                            capture_output=True, text=True, timeout=60)
         if r.stdout.strip() == '1':
-            trust_proxy_ca(); set_proxy(); return print('booted')
+            trust_proxy_ca(); set_proxy()
+            adb('shell', 'setprop', 'debug.hwui.drawing_enabled', '1')  # or screenshots are black
+            return print('booted')
         time.sleep(10)
     sys.exit('not booted yet; run start again to keep waiting')
 
 def nodes():
-    for _ in range(5):  # the dump fails, with exit 0, while the screen is still changing
+    deadline = time.time() + 180  # right after a launch this can fail for a minute, with exit 0
+    while True:
         adb('shell', 'rm -f /sdcard/ui.xml; uiautomator dump /sdcard/ui.xml')
-        xml = adb('exec-out', 'cat', '/sdcard/ui.xml 2>/dev/null', binary=True)
+        xml = adb('exec-out', 'cat', '/sdcard/ui.xml', binary=True)  # no redirects: exec-out quotes them
         if xml.startswith(b'<?xml'): break
+        if time.time() > deadline:
+            sys.exit('could not read the screen for 3 minutes; take a screenshot instead')
         time.sleep(5)
-    else:
-        sys.exit('could not read the screen after 5 tries; take a screenshot instead')
     for n in ET.fromstring(xml).iter('node'):
         label = n.get('text') or n.get('content-desc') or n.get('resource-id', '').split('/')[-1]
         x1, y1, x2, y2 = map(int, re.findall(r'\d+', n.get('bounds')))
@@ -129,6 +132,8 @@ def nodes():
             yield label, n.get('clickable') == 'true', (x1 + x2) // 2, (y1 + y2) // 2
 
 def main(cmd, *a):
+    if cmd not in ('install', 'status', 'stop') and not ADB.exists():
+        sys.exit('not installed yet: run droid.py install first')
     if cmd == 'install': install()
     elif cmd == 'start': start()
     elif cmd == 'status': print('running' if running() else 'stopped')
@@ -150,8 +155,6 @@ def main(cmd, *a):
     elif cmd == 'type': adb('shell', 'input text ' + shlex.quote(a[0].replace(' ', '%s')))
     elif cmd == 'key': adb('shell', 'input', 'keyevent', 'KEYCODE_' + a[0].upper())
     elif cmd == 'screenshot':
-        # ATD images boot with drawing off; apps opened after this setting render
-        adb('shell', 'setprop', 'debug.hwui.drawing_enabled', '1')
         png = D / 'screen.png'; png.write_bytes(adb('exec-out', 'screencap', '-p', binary=True)); print(png)
     elif cmd == 'adb': sys.stdout.write(adb(*a, timeout=900))
     else: sys.exit(__doc__)

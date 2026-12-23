@@ -53,6 +53,6 @@ use it, and only HTTPS works through it.
 - `ui` can fail on a changing or custom-drawn view. Use `screenshot` and `tap X Y` there.
 - The image has no launcher, Settings or browser. Install the app under test.
 - 32-bit x86 only: apps that ship just arm64 or x86_64 native code will not install.
-- Screen drawing is off at boot. Run `screenshot` once, then (re)open the app, then take it again.
+- Just after installing or opening an app, `ui` can take a minute or more.
 - Do not run alongside the Windows VM: together they exceeded 16 GB.
 - The container is temporary.
