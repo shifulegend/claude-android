@@ -82,7 +82,7 @@ Commands and first-time steps: [SKILL.md](.claude/skills/summon-android/SKILL.md
 
 ## Status
 
-Boot about 8 minutes, a screen read about 25 seconds. 32-bit x86 apps only.
+Boot about 8 minutes the first time, about 3 after that, a screen read about 25 seconds. 32-bit x86 apps only.
 
 Internet: HTTPS through the container's proxy, set up automatically on `start`.
 

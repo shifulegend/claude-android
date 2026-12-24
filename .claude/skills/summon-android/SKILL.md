@@ -25,7 +25,7 @@ sends messages or deletes the user's data.
 
 ## Check first
 - Linux x86_64, about 8 GB free disk and 5 GB free RAM, access to `dl.google.com`.
-- The CPU is emulated: boot takes about 8 minutes, a screen read about 25 seconds.
+- The CPU is emulated: boot takes about 8 minutes the first time and about 3 after that, a screen read about 25 seconds.
 - Using the SDK means accepting Google's Android SDK license
   (developer.android.com/studio/terms). Tell the user before installing.
 
